@@ -1,3 +1,13 @@
+################################################################################
+# @class    Makefile (build description, not a class)
+# @brief    Builds the audio_dsp executable with clang++ (C++17)
+# @author   Tri Pham Minh
+# @author   GitHub Copilot
+################################################################################
+# @remark   [Input]: src/*.cpp and include/*.hpp
+# @remark   [Output]: build/audio_dsp
+# @remark   Recipe lines must start with a TAB, not spaces
+################################################################################
 CXX = clang++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic
 
