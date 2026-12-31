@@ -8,19 +8,37 @@
 # @remark   [Output]: build/audio_dsp
 # @remark   Recipe lines must start with a TAB, not spaces
 ################################################################################
-CXX = clang++
-CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic
 
+# ========================================
+# Driver configuration
+# ========================================
+CXX = clang++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -I include -MMD -MP
+
+# ========================================
+# User-defined variables
+# ========================================
+SRCS = $(wildcard src/*.cpp)
+OBJS = $(patsubst src/%.cpp, build/%.o, $(SRCS))
+DEPS = $(OBJS:.o=.d)
+
+# ========================================
+# Target definitions
+# ========================================
 .PHONY: all clean
 
 all: build/audio_dsp
 
-build/audio_dsp: src/main.cpp
-	mkdir -p build
-	$(CXX) $(CXXFLAGS) $< -o $@
+build/audio_dsp: $(OBJS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) $^ -o $@
+
+build/%.o: src/%.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -rf build
+	@rm -rf build
 
-# TODO: Compile source files into separate object files before linking.
-# TODO: Track header dependencies so changed headers trigger recompilation.
+-include $(DEPS)
+
