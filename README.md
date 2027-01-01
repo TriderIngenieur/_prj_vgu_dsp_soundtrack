@@ -3,7 +3,7 @@
 A beginner's hands-on C++17 and DSP (Digital Signal Processing) learning
 project. You will read a mono, 16-bit PCM WAV file, remove high-frequency noise
 with an FIR low-pass filter that **you write by hand**, save the result, and
-compare the original and filtered audio with Python plots.
+compare the original and filtered audio with Python plots. The project serves for presentation of DSP course taught by Prof. Dr. Langen Christian, in VGU.
 
 This repository is a **starter scaffold**, not a finished audio processor. The
 code files contain only headers and `TODO` comments; you implement the modules,
